@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827"><title>ورود | پلنر شخصی دیتا ساینس</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fafont/cdn/IRANSans/IRANSans.css">
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d2e;--line:#26364d;--text:#eef4ff;--muted:#9aabc2;--accent:#7c9cff;--accent2:#8ce0cb;--danger:#ff8b9b}
+*{box-sizing:border-box;font-family:"IRANSans",Tahoma,sans-serif !important}html,body,button,input,textarea,select{font-family:"IRANSans",Tahoma,sans-serif !important}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 15% 10%,#1d3154 0,transparent 42%),radial-gradient(ellipse at 90% 90%,#153b42 0,transparent 36%),var(--bg);font-family:"IRANSans",Tahoma,sans-serif;color:var(--text)}
+.wrap{width:min(100%,440px)}.brand{display:flex;align-items:center;gap:12px;margin:0 0 22px}.logo{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,#7c9cff,#73d7c3);color:#091321;font-size:23px;font-weight:900}.brand strong{font-size:17px}.brand small{display:block;color:var(--muted);margin-top:5px}.card{padding:30px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(145deg,rgba(23,37,58,.97),rgba(15,25,40,.98));box-shadow:0 24px 80px #0007}.eyebrow{font-size:12px;color:var(--accent2);font-weight:bold;letter-spacing:.3px}h1{font-size:25px;margin:10px 0 8px}.desc{color:var(--muted);font-size:13px;line-height:2;margin:0 0 24px}.field{margin:17px 0}.field label{display:block;font-size:13px;margin-bottom:9px;color:#d9e4f5}.field input{width:100%;border:1px solid var(--line);border-radius:12px;padding:14px;background:#0b1524;color:var(--text);font:inherit;outline:none}.field input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #7c9cff22}.btn{width:100%;border:0;border-radius:12px;padding:14px;margin-top:8px;background:linear-gradient(100deg,#89a5ff,#80dfc8);color:#091321;font:700 15px "IRANSans",Tahoma,sans-serif;cursor:pointer}.btn:disabled{opacity:.6;cursor:wait}.msg{min-height:24px;margin-top:14px;font-size:13px;color:var(--danger);line-height:1.8}.foot{text-align:center;color:var(--muted);font-size:11px;margin:18px 0 0}.lock{display:inline-block;margin-left:6px}
+</style></head>
+<body><main class="wrap">
+<div class="brand"><div class="logo">DS</div><div><strong>Data Science · 90 Day Planner</strong><small>فضای کاری شخصی و خصوصی</small></div></div>
+<section class="card"><div class="eyebrow">PRIVATE WORKSPACE</div><h1>خوش برگشتی</h1><p class="desc">برای ورود به پلنر شخصی‌ات، نام کاربری و رمز عبور را وارد کن. ثبت‌نام عمومی غیرفعال است.</p>
+<form id="loginForm"><div class="field"><label for="username">نام کاربری</label><input id="username" name="username" autocomplete="username" required autofocus placeholder="نام کاربری"></div><div class="field"><label for="password">رمز عبور</label><input id="password" name="password" type="password" autocomplete="current-password" required placeholder="رمز عبور"></div><button class="btn" id="submit" type="submit"><span class="lock">🔒</span> ورود امن به پلنر</button><div class="msg" id="message" role="alert"></div></form>
+</section><p class="foot">فقط حساب مدیر به این فضای کاری دسترسی دارد.</p></main>
+<script>
+const form=document.getElementById('loginForm'),btn=document.getElementById('submit'),msg=document.getElementById('message');
+(async()=>{try{const r=await fetch('/api/me',{credentials:'same-origin'});const d=await r.json();if(d.user)location.replace('/planner.html')}catch{}})();
+form.addEventListener('submit',async e=>{e.preventDefault();msg.textContent='';btn.disabled=true;btn.textContent='در حال بررسی…';try{const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({username:form.username.value.trim(),password:form.password.value})});const d=await r.json();if(!r.ok)throw new Error(d.error||'ورود انجام نشد.');location.replace('/planner.html')}catch(err){msg.textContent=err.message;btn.disabled=false;btn.innerHTML='<span class="lock">🔒</span> ورود امن به پلنر'}});
+</script></body></html>
